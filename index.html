@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arrow Security, Inc — Licensed Guard Services in the DMV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#12181B;
+    --navy:#1B2A33;
+    --navy-2:#223540;
+    --brass:#B8863C;
+    --brass-bright:#D3A354;
+    --paper:#EDEAE1;
+    --paper-dim:#DED8C8;
+    --steel:#8B979C;
+    --alert:#8C3B2E;
+    --line: rgba(237,234,225,0.14);
+    --line-dark: rgba(18,24,27,0.12);
+    --radius: 2px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    margin:0;
+  }
+  .mono{
+    font-family:'IBM Plex Mono',monospace;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+  ::selection{background:var(--brass); color:var(--ink);}
+  :focus-visible{ outline: 2px solid var(--brass); outline-offset: 3px; }
+
+  /* ---------- eyebrow / labels ---------- */
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--brass);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:22px;
+    height:1px;
+    background:var(--brass);
+    display:inline-block;
+  }
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:var(--ink);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:16px 32px;
+    max-width:1180px;
+    margin:0 auto;
+    gap:24px;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    color:var(--paper);
+  }
+  .brand-mark{
+    width:34px;height:34px;flex:none;
+  }
+  .brand-name{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:19px;
+    letter-spacing:0.01em;
+    line-height:1.1;
+  }
+  .brand-sub{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10px;
+    letter-spacing:0.16em;
+    color:var(--steel);
+    text-transform:uppercase;
+  }
+  nav.links{
+    display:flex;
+    gap:30px;
+    align-items:center;
+  }
+  nav.links a{
+    color:var(--paper);
+    font-size:14px;
+    opacity:0.82;
+    transition:opacity 0.2s;
+  }
+  nav.links a:hover{opacity:1;}
+  .nav-actions{
+    display:flex;
+    align-items:center;
+    gap:18px;
+  }
+  .phone-link{
+    color:var(--brass-bright);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:14px;
+    white-space:nowrap;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:11px 20px;
+    font-size:13px;
+    font-weight:600;
+    letter-spacing:0.03em;
+    text-transform:uppercase;
+    border-radius:var(--radius);
+    border:1px solid transparent;
+    cursor:pointer;
+    white-space:nowrap;
+    transition:transform 0.15s ease, background 0.2s, border-color 0.2s, color .2s;
+  }
+  .btn:hover{ transform:translateY(-1px); }
+  .btn-brass{
+    background:var(--brass);
+    color:var(--ink);
+  }
+  .btn-brass:hover{ background:var(--brass-bright); }
+  .btn-outline{
+    border-color:rgba(237,234,225,0.35);
+    color:var(--paper);
+  }
+  .btn-outline:hover{ border-color:var(--paper); }
+  .btn-outline-dark{
+    border-color:rgba(18,24,27,0.3);
+    color:var(--ink);
+  }
+  .btn-outline-dark:hover{border-color:var(--ink);}
+
+  @media (max-width:860px){
+    nav.links{display:none;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    background:
+      radial-gradient(ellipse 900px 500px at 78% -10%, rgba(184,134,60,0.18), transparent 60%),
+      linear-gradient(180deg, var(--ink) 0%, var(--navy) 100%);
+    color:var(--paper);
+    overflow:hidden;
+    padding:96px 0 90px;
+  }
+  .sweep{
+    position:absolute;
+    top:-30%;
+    left:-10%;
+    width:70%;
+    height:160%;
+    background:conic-gradient(from 200deg at 50% 50%, transparent 0deg, rgba(211,163,84,0.08) 8deg, transparent 20deg);
+    animation:sweep 14s linear infinite;
+    pointer-events:none;
+  }
+  @keyframes sweep{
+    from{ transform:rotate(0deg); }
+    to{ transform:rotate(360deg); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .sweep{ animation:none; }
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    gap:60px;
+    align-items:center;
+    position:relative;
+  }
+  .hero h1{
+    font-size:clamp(38px, 5vw, 60px);
+    line-height:1.04;
+    margin:18px 0 22px;
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--brass-bright);
+  }
+  .hero p.lede{
+    font-size:17px;
+    line-height:1.6;
+    color:rgba(237,234,225,0.78);
+    max-width:46ch;
+    margin-bottom:34px;
+  }
+  .hero-actions{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+    margin-bottom:46px;
+  }
+  .hero-stats{
+    display:flex;
+    gap:0;
+    border-top:1px solid var(--line);
+    padding-top:22px;
+  }
+  .hero-stat{
+    flex:1;
+    padding-right:24px;
+    border-right:1px solid var(--line);
+  }
+  .hero-stat:last-child{border-right:none;}
+  .hero-stat .num{
+    font-family:'Fraunces',serif;
+    font-size:28px;
+    color:var(--brass-bright);
+    display:block;
+  }
+  .hero-stat .lbl{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.06em;
+    color:var(--steel);
+    text-transform:uppercase;
+  }
+
+  /* badge / shield graphic */
+  .badge-panel{
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .badge-card{
+    background:rgba(237,234,225,0.03);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:34px 30px;
+    width:100%;
+    max-width:340px;
+  }
+  .badge-card .id-row{
+    display:flex;
+    justify-content:space-between;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    color:var(--steel);
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    margin-bottom:22px;
+  }
+  .shield-emblem{
+    width:120px;
+    height:auto;
+    margin:0 auto 18px;
+    display:block;
+  }
+  .badge-card .co-name{
+    text-align:center;
+    font-family:'Fraunces',serif;
+    font-size:20px;
+    color:var(--paper);
+    margin-bottom:4px;
+  }
+  .badge-card .co-tag{
+    text-align:center;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    color:var(--brass-bright);
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    margin-bottom:22px;
+  }
+  .badge-card .divider{
+    height:1px;
+    background:var(--line);
+    margin:18px 0;
+  }
+  .badge-card .rating-row{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    color:var(--paper);
+  }
+  .stars{ color:var(--brass-bright); letter-spacing:2px; }
+
+  /* ---------- MARQUEE / TRUST STRIP ---------- */
+  .trust-strip{
+    background:var(--paper-dim);
+    border-bottom:1px solid var(--line-dark);
+    overflow:hidden;
+    padding:14px 0;
+  }
+  .marquee{
+    display:flex;
+    width:max-content;
+    animation:scrollX 38s linear infinite;
+  }
+  @media (prefers-reduced-motion: reduce){
+    .marquee{animation:none;}
+  }
+  @keyframes scrollX{
+    from{ transform:translateX(0); }
+    to{ transform:translateX(-50%); }
+  }
+  .marquee-item{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    color:var(--navy);
+    padding:0 34px;
+    white-space:nowrap;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    opacity:0.8;
+  }
+  .marquee-item .dot{ color:var(--brass); }
+
+  /* ---------- SECTION generic ---------- */
+  section{ padding:96px 0; }
+  .section-head{
+    max-width:640px;
+    margin-bottom:56px;
+  }
+  .section-head h2{
+    font-size:clamp(28px,3.4vw,40px);
+    margin-top:14px;
+    line-height:1.1;
+  }
+  .section-head p{
+    margin-top:16px;
+    font-size:16px;
+    line-height:1.6;
+    color:#4B565B;
+  }
+
+  /* ---------- SERVICES / DUTY ROSTER ---------- */
+  .roster{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:1px;
+    background:var(--line-dark);
+    border:1px solid var(--line-dark);
+  }
+  .roster-cell{
+    background:var(--paper);
+    padding:34px 36px;
+  }
+  .roster-cell .rc-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    margin-bottom:18px;
+    padding-bottom:14px;
+    border-bottom:1px solid var(--line-dark);
+  }
+  .roster-cell .rc-head h3{
+    font-size:19px;
+  }
+  .roster-cell .rc-code{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    color:var(--brass);
+  }
+  .roster-cell ul{
+    list-style:none;
+    margin:0;padding:0;
+  }
+  .roster-cell li{
+    padding:9px 0;
+    font-size:14.5px;
+    color:#33393C;
+    border-bottom:1px dashed var(--line-dark);
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  .roster-cell li:last-child{border-bottom:none;}
+  .roster-cell li::before{
+    content:'—';
+    color:var(--brass);
+    flex:none;
+  }
+  @media (max-width:760px){
+    .roster{grid-template-columns:1fr;}
+  }
+
+  /* ---------- COVERAGE / AREAS SERVED ---------- */
+  .coverage{
+    background:var(--ink);
+    color:var(--paper);
+  }
+  .coverage .section-head p{ color:var(--steel); }
+  .coverage-body{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:50px;
+  }
+  .zone-block h4{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--brass-bright);
+    margin-bottom:16px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .zone-block h4::after{
+    content:'';
+    flex:1;
+    height:1px;
+    background:var(--line);
+  }
+  .zone-list{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .zone-chip{
+    font-size:13.5px;
+    padding:8px 14px;
+    border:1px solid var(--line);
+    border-radius:2px;
+    color:var(--paper);
+  }
+  .zone-chip.hq{
+    border-color:var(--brass);
+    color:var(--brass-bright);
+  }
+  .hq-mark{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10px;
+    color:var(--brass);
+    margin-left:6px;
+  }
+
+  /* ---------- TESTIMONIALS ---------- */
+  .reviews-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+  }
+  .review-card{
+    background:var(--paper);
+    border:1px solid var(--line-dark);
+    padding:28px 26px;
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+  }
+  .review-card .stars{ color:var(--brass); font-size:14px; letter-spacing:2px; }
+  .review-card p{
+    font-size:14.5px;
+    line-height:1.6;
+    color:#2D3336;
+    flex:1;
+    margin:0;
+  }
+  .review-foot{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding-top:14px;
+    border-top:1px dashed var(--line-dark);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11.5px;
+    color:var(--steel);
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+  }
+  .review-foot .name{ color:var(--ink); font-family:'Inter',sans-serif; font-weight:600; text-transform:none; font-size:13.5px;}
+  @media (max-width:920px){
+    .reviews-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:640px){
+    .reviews-grid{grid-template-columns:1fr;}
+  }
+
+  /* ---------- CTA / CONTACT ---------- */
+  .cta-section{
+    background:linear-gradient(180deg, var(--navy) 0%, var(--ink) 100%);
+    color:var(--paper);
+  }
+  .cta-panel{
+    display:grid;
+    grid-template-columns:1.2fr 1fr;
+    gap:48px;
+    align-items:center;
+  }
+  .cta-panel h2{
+    font-size:clamp(28px,3.6vw,42px);
+    line-height:1.1;
+  }
+  .cta-panel p{
+    margin-top:16px;
+    font-size:16px;
+    color:var(--steel);
+    max-width:44ch;
+    line-height:1.6;
+  }
+  .contact-card{
+    background:rgba(237,234,225,0.04);
+    border:1px solid var(--line);
+    padding:34px;
+    border-radius:4px;
+  }
+  .contact-row{
+    display:flex;
+    justify-content:space-between;
+    padding:14px 0;
+    border-bottom:1px solid var(--line);
+    font-size:14px;
+  }
+  .contact-row:last-of-type{ border-bottom:none; }
+  .contact-row .k{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--steel);
+  }
+  .contact-row .v{
+    color:var(--paper);
+    text-align:right;
+  }
+  .contact-row .v a:hover{ color:var(--brass-bright); }
+  .cta-btn-row{
+    display:flex;
+    gap:12px;
+    margin-top:24px;
+    flex-wrap:wrap;
+  }
+
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr;}
+    .coverage-body{grid-template-columns:1fr;}
+    .cta-panel{grid-template-columns:1fr;}
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--ink);
+    color:var(--steel);
+    padding:36px 0;
+    border-top:1px solid var(--line);
+  }
+  .foot-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:14px;
+    font-size:13px;
+  }
+  .foot-row a:hover{ color:var(--paper); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="#top" class="brand">
+      <svg class="brand-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 2L36 9V19C36 28.5 29.5 35.5 20 38C10.5 35.5 4 28.5 4 19V9L20 2Z" stroke="#D3A354" stroke-width="1.4"/>
+        <path d="M20 12L27 20L20 20L20 28L13 20L20 20Z" fill="#D3A354"/>
+      </svg>
+      <span>
+        <span class="brand-name" style="display:block;">Arrow Security</span>
+        <span class="brand-sub">Guard &amp; Patrol Services</span>
+      </span>
+    </a>
+    <nav class="links">
+      <a href="#services">Services</a>
+      <a href="#coverage">Coverage Area</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="phone-link" href="tel:3013797166">301-379-7166</a>
+      <a class="btn btn-brass" href="https://calendly.com/arrowsecurity/15min?month=2026-07" target="_blank" rel="noopener">Schedule a Call</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" style="padding-top:96px;">
+    <div class="sweep"></div>
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">LICENSED &amp; INSURED · ARLINGTON, VA</div>
+        <h1>Guards who show up.<br><em>Every shift. Every time.</em></h1>
+        <p class="lede">Arrow Security places armed and unarmed officers, concierge staff, fire watch teams, and site supervisors across the DMV — matched to your property, not pulled from a template.</p>
+        <div class="hero-actions">
+          <a class="btn btn-brass" href="https://calendly.com/arrowsecurity/15min?month=2026-07" target="_blank" rel="noopener">Schedule a Free Consultation</a>
+          <a class="btn btn-outline" href="tel:3013797166">Call 301-379-7166</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="num">5.0★</span>
+            <span class="lbl">Google Rating</span>
+          </div>
+          <div class="hero-stat">
+            <span class="num">19</span>
+            <span class="lbl">Communities Served</span>
+          </div>
+          <div class="hero-stat">
+            <span class="num">24/7</span>
+            <span class="lbl">Deployment Ready</span>
+          </div>
+        </div>
+      </div>
+      <div class="badge-panel">
+        <div class="badge-card">
+          <div class="id-row"><span>Est. Guard Service</span><span>DMV Region</span></div>
+          <svg class="shield-emblem" viewBox="0 0 120 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M60 4L112 24V60C112 90 90 112 60 126C30 112 8 90 8 60V24L60 4Z" stroke="#D3A354" stroke-width="1.6"/>
+            <path d="M60 4L112 24V60C112 90 90 112 60 126" stroke="#D3A354" stroke-width="1.6" opacity="0.4"/>
+            <path d="M60 34L82 55L60 55L60 76L38 55L60 55Z" fill="#D3A354"/>
+          </svg>
+          <div class="co-name">Arrow Security, Inc</div>
+          <div class="co-tag">Arlington · Alexandria · Tysons</div>
+          <div class="divider"></div>
+          <div class="rating-row"><span class="stars">★★★★★</span><span>rated by property managers</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST MARQUEE -->
+  <div class="trust-strip">
+    <div class="marquee">
+      <div class="marquee-item"><span class="dot">◆</span> "Guards show up on time and always courteous and professional" — Last Leads, Local Guide</div>
+      <div class="marquee-item"><span class="dot">◆</span> "Great value, great organization" — Diji Vaughan</div>
+      <div class="marquee-item"><span class="dot">◆</span> "Very professional security company" — Nicole Hilliard</div>
+      <div class="marquee-item"><span class="dot">◆</span> "Reliable and very professional company" — Mary Adeniji</div>
+      <div class="marquee-item"><span class="dot">◆</span> "Good officers, professional and well trained" — Emmanuel Ehikhamele</div>
+      <!-- duplicate for seamless loop -->
+      <div class="marquee-item"><span class="dot">◆</span> "Guards show up on time and always courteous and professional" — Last Leads, Local Guide</div>
+      <div class="marquee-item"><span class="dot">◆</span> "Great value, great organization" — Diji Vaughan</div>
+      <div class="marquee-item"><span class="dot">◆</span> "Very professional security company" — Nicole Hilliard</div>
+      <div class="marquee-item"><span class="dot">◆</span> "Reliable and very professional company" — Mary Adeniji</div>
+      <div class="marquee-item"><span class="dot">◆</span> "Good officers, professional and well trained" — Emmanuel Ehikhamele</div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">DEPLOYMENTS</div>
+        <h2>Coverage built around your site, not a checklist.</h2>
+        <p>From a single lobby desk to a full construction perimeter, officers are briefed and equipped for the specific risks of your property.</p>
+      </div>
+      <div class="roster">
+        <div class="roster-cell">
+          <div class="rc-head"><h3>Armed &amp; Unarmed Guards</h3><span class="rc-code">01</span></div>
+          <ul>
+            <li>Armed and unarmed security guards</li>
+            <li>Building guard &amp; building security</li>
+            <li>Construction security guard</li>
+            <li>Commercial and VIP security</li>
+          </ul>
+        </div>
+        <div class="roster-cell">
+          <div class="rc-head"><h3>Concierge &amp; Access</h3><span class="rc-code">02</span></div>
+          <ul>
+            <li>Concierge security</li>
+            <li>Concierge security guard</li>
+            <li>Concierge security officer</li>
+            <li>Doorman security guard</li>
+          </ul>
+        </div>
+        <div class="roster-cell">
+          <div class="rc-head"><h3>Fire Watch</h3><span class="rc-code">03</span></div>
+          <ul>
+            <li>Fire watch security</li>
+            <li>Fire watch security guards</li>
+            <li>Standby coverage for impaired fire systems</li>
+          </ul>
+        </div>
+        <div class="roster-cell">
+          <div class="rc-head"><h3>Facility &amp; Escort</h3><span class="rc-code">04</span></div>
+          <ul>
+            <li>Facility management</li>
+            <li>Building services</li>
+            <li>Escort security guard</li>
+            <li>Assisted living security guards</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COVERAGE AREA -->
+  <section id="coverage" class="coverage">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">COVERAGE AREA</div>
+        <h2>Headquartered in Arlington. Deployed across the DMV.</h2>
+        <p>Arrow Security dispatches from 1655 Fort Myer Dr, Arlington, VA — reaching Northern Virginia, DC, and the Maryland suburbs.</p>
+      </div>
+      <div class="coverage-body">
+        <div class="zone-block">
+          <h4>Virginia</h4>
+          <div class="zone-list">
+            <span class="zone-chip hq">Arlington<span class="hq-mark">HQ</span></span>
+            <span class="zone-chip">Alexandria</span>
+            <span class="zone-chip">Chantilly</span>
+            <span class="zone-chip">Herndon</span>
+            <span class="zone-chip">McLean</span>
+            <span class="zone-chip">Reston</span>
+            <span class="zone-chip">Tysons</span>
+            <span class="zone-chip">Woodbridge</span>
+            <span class="zone-chip">Dulles</span>
+            <span class="zone-chip">Falls Church</span>
+            <span class="zone-chip">Fairfax</span>
+          </div>
+        </div>
+        <div class="zone-block">
+          <h4>Maryland &amp; DC Metro</h4>
+          <div class="zone-list">
+            <span class="zone-chip">Rockville</span>
+            <span class="zone-chip">Bethesda</span>
+            <span class="zone-chip">Silver Spring</span>
+            <span class="zone-chip">Temple Hills</span>
+            <span class="zone-chip">Upper Marlboro</span>
+            <span class="zone-chip">District Heights</span>
+            <span class="zone-chip">Greenbelt</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">FIELD REPORTS</div>
+        <h2>What clients say after the contract starts.</h2>
+        <p>Reviews from property managers, business owners, and site contacts working with Arrow Security's officers.</p>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <span class="stars">★★★★★</span>
+          <p>Arrow Security has been an immense aid to my business. They handle their clients with the utmost care and confidentiality. Since the start of our contact my company has been pleased with Arrow Security's dynamic service!</p>
+          <div class="review-foot"><span class="name">Marrok Property Management</span><span>5 yrs ago</span></div>
+        </div>
+        <div class="review-card">
+          <span class="stars">★★★★★</span>
+          <p>It's too easy to get security cameras in just about any store, however getting the insight from seasoned security professionals matching the proper technology to your situation only happened for me at Arrow Security. Great value, great organization.</p>
+          <div class="review-foot"><span class="name">Diji Vaughan</span><span>7 yrs ago</span></div>
+        </div>
+        <div class="review-card">
+          <span class="stars">★★★★★</span>
+          <p>Arrow Security has proven themselves over and over. Guards show up on time and always courteous and professional. I really appreciate working with Kay's Team.</p>
+          <div class="review-foot"><span class="name">Last Leads · Local Guide</span><span>7 yrs ago</span></div>
+        </div>
+        <div class="review-card">
+          <span class="stars">★★★★★</span>
+          <p>Very professional security company. Work performance is excellent. Quality service. Very focused on customer values.</p>
+          <div class="review-foot"><span class="name">Nicole Hilliard</span><span>5 yrs ago</span></div>
+        </div>
+        <div class="review-card">
+          <span class="stars">★★★★★</span>
+          <p>Good officers, professional and well trained. Full of experience. I will endorse you over and over again.</p>
+          <div class="review-foot"><span class="name">Emmanuel Ehikhamele</span><span>5 yrs ago</span></div>
+        </div>
+        <div class="review-card">
+          <span class="stars">★★★★★</span>
+          <p>A professional unit and yet personal — you don't feel like just another number. Great experience.</p>
+          <div class="review-foot"><span class="name">Sade Alade</span><span>7 yrs ago</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA / CONTACT -->
+  <section id="contact" class="cta-section">
+    <div class="wrap cta-panel">
+      <div>
+        <div class="eyebrow" style="color:var(--brass-bright);">REQUEST COVERAGE</div>
+        <h2>Tell us the site. We'll tell you the shift plan.</h2>
+        <p>A 15-minute call is usually enough to scope guard count, hours, and start date. No obligation.</p>
+        <div class="cta-btn-row">
+          <a class="btn btn-brass" href="https://calendly.com/arrowsecurity/15min?month=2026-07" target="_blank" rel="noopener">Schedule a Free Consultation</a>
+          <a class="btn btn-outline" href="tel:3013797166">Call 301-379-7166</a>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-row"><span class="k">Phone</span><span class="v"><a href="tel:3013797166">301-379-7166</a></span></div>
+        <div class="contact-row"><span class="k">Headquarters</span><span class="v"><a href="https://maps.google.com/maps?q=1655+Fort+Myer+Dr+Ste+700+Arlington+VA+22209" target="_blank" rel="noopener">1655 Fort Myer Dr<br>Ste 700, Arlington, VA 22209</a></span></div>
+        <div class="contact-row"><span class="k">Availability</span><span class="v">24 / 7 Dispatch</span></div>
+        <div class="contact-row"><span class="k">Service Area</span><span class="v">VA · MD · DC Metro</span></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-row">
+    <span>© 2026 Arrow Security, Inc. All rights reserved.</span>
+    <span>
+      <a href="tel:3013797166">301-379-7166</a> &nbsp;·&nbsp;
+      <a href="https://maps.google.com/maps?q=1655+Fort+Myer+Dr+Ste+700+Arlington+VA+22209" target="_blank" rel="noopener">1655 Fort Myer Dr Ste 700, Arlington, VA 22209</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>
